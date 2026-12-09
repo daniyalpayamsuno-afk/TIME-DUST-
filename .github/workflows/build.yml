@@ -1,34 +1,104 @@
 name: Build TIME DUST
-on: [push, workflow_dispatch]
+
+on:
+  push:
+    branches: [main, "arena/**"]
+  pull_request:
+  workflow_dispatch:
+
 jobs:
   windows:
+    name: Windows x64 VST3
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -S . -B build -A x64
-      - run: cmake --build build --config Release --parallel 2
-      - run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Configure
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: DSP tests
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Package VST3
+        shell: pwsh
+        run: |
+          $src = "build/TimeDust_artefacts/Release/VST3"
+          if (-not (Test-Path $src)) { throw "VST3 output missing: $src" }
+          $bundle = Get-ChildItem -Path $src -Filter *.vst3 -Directory | Select-Object -First 1
+          if (-not $bundle) { throw "No .vst3 bundle found in $src" }
+          New-Item -ItemType Directory -Force -Path package | Out-Null
+          Copy-Item -Recurse -Force $bundle.FullName package/
+          Compress-Archive -Path "package/*" -DestinationPath "TIME-DUST-1.0.0-Windows-x64-VST3.zip" -Force
+          Get-Item "TIME-DUST-1.0.0-Windows-x64-VST3.zip" | Format-List Name, Length
+
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: TIME-DUST-Windows-x64-VST3
-          path: build/TimeDust_artefacts/Release/VST3/
-          if-no-files-found: error
+          name: TIME-DUST-1.0.0-Windows-x64-VST3
+          path: TIME-DUST-1.0.0-Windows-x64-VST3.zip
+          if-no-files-found: warn
+
   macos:
+    name: macOS Universal AU (+VST3)
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release '-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64' -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
-      - run: cmake --build build --config Release --parallel 2
-      - run: ctest --test-dir build -C Release --output-on-failure
-      - run: |
-          bundle=$(find build/TimeDust_artefacts -name '*.component' -type d | head -1)
-          test -n "$bundle"
-          lipo -verify_arch arm64 x86_64 "$bundle/Contents/MacOS/TIME DUST"
+
+      - name: Configure (universal)
+        run: >
+          cmake -S . -B build
+          -DCMAKE_BUILD_TYPE=Release
+          '-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64'
+          -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: DSP tests
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Verify universal binaries
+        run: |
+          set -euo pipefail
+          au=$(find build/TimeDust_artefacts -maxdepth 4 -name '*.component' -type d | head -1)
+          vst=$(find build/TimeDust_artefacts -maxdepth 4 -name '*.vst3' -type d | head -1)
+          test -n "$au"
+          au_bin="$au/Contents/MacOS/$(basename "$au" .component)"
+          lipo -verify_arch arm64 x86_64 "$au_bin"
+          lipo -info "$au_bin"
+          if [ -n "$vst" ]; then
+            vst_bin="$vst/Contents/MacOS/$(basename "$vst" .vst3)"
+            lipo -verify_arch arm64 x86_64 "$vst_bin"
+            lipo -info "$vst_bin"
+          fi
+          echo "AU_BUNDLE=$au" >> "$GITHUB_ENV"
+          echo "VST_BUNDLE=$vst" >> "$GITHUB_ENV"
+
+      - name: Audio Unit validation (auval)
+        run: |
           mkdir -p ~/Library/Audio/Plug-Ins/Components
-          cp -R "$bundle" ~/Library/Audio/Plug-Ins/Components/
+          cp -R "$AU_BUNDLE" ~/Library/Audio/Plug-Ins/Components/
+          sudo killall -9 AudioComponentRegistrar 2>/dev/null || true
+          sleep 2
           auval -v aufx TmDs DaPr
+
+      - name: Package
+        run: |
+          set -euo pipefail
+          mkdir -p package
+          cp -R "$AU_BUNDLE" package/
+          if [ -n "$VST_BUNDLE" ]; then cp -R "$VST_BUNDLE" package/; fi
+          cd package
+          zip -r -y "../TIME-DUST-1.0.0-macOS-Universal-AU.zip" . -x '*.DS_Store'
+          cd ..
+          ls -lh TIME-DUST-1.0.0-macOS-Universal-AU.zip
+
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: TIME-DUST-macOS-Universal-AU
-          path: build/TimeDust_artefacts/Release/AU/
-          if-no-files-found: error
+          name: TIME-DUST-1.0.0-macOS-Universal-AU
+          path: TIME-DUST-1.0.0-macOS-Universal-AU.zip
+          if-no-files-found: warn
