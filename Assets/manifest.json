@@ -1,0 +1,58 @@
+[
+  {
+    "file": "button.png",
+    "dimensions": [
+      600,
+      150
+    ],
+    "sha256": "d3fbb6a38cacf471cbde668a5f2dc045e69e5b6a0bd15fe1de0ca816cc4cdecd"
+  },
+  {
+    "file": "knob.png",
+    "dimensions": [
+      512,
+      512
+    ],
+    "sha256": "185df041e88596af7886d60ccd603a557edf0d86a10f098744a734378cd93841"
+  },
+  {
+    "file": "large.png",
+    "dimensions": [
+      768,
+      768
+    ],
+    "sha256": "d062a69bd3c5e12bc9b58a16db412925c57e3b11cf2d7a04c872a336abe05fa9"
+  },
+  {
+    "file": "panel.png",
+    "dimensions": [
+      3200,
+      1800
+    ],
+    "sha256": "a766f62bdde0b805ee9061aca08f78eff07ed33d423fba3d1dedc09de5595f35"
+  },
+  {
+    "file": "reel.png",
+    "dimensions": [
+      512,
+      512
+    ],
+    "sha256": "e349d2edff69a9820de522766fb64f4c1560f419519fe0f666ec8319dc00a7bb"
+  },
+  {
+    "file": "wave.png",
+    "dimensions": [
+      3200,
+      480
+    ],
+    "sha256": "8a8f093cabb75f5118409bc4ba34a69c958947e598ab819196701d433b34c2c1"
+  },
+  {
+    "file": "window.png",
+    "dimensions": [
+      1200,
+      320
+    ],
+    "sha256": "130cb2af6f79c6f8142a73c8cdc428cbdfe374776b2f49e4852d64ed5aafe1f7"
+  }
+]

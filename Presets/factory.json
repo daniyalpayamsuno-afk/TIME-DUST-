@@ -1,0 +1,802 @@
+[
+  {
+    "name": "Preserved Master",
+    "category": "Subtle Analog Aging",
+    "values": [
+      0.0,
+      0.05,
+      0.06,
+      0.02,
+      0.15,
+      -0.55,
+      1.0,
+      0,
+      0,
+      30
+    ]
+  },
+  {
+    "name": "Silk Tape",
+    "category": "Subtle Analog Aging",
+    "values": [
+      0.12,
+      0.18,
+      0.23,
+      0.21,
+      0.38,
+      0.22,
+      1.0,
+      -0.4,
+      0,
+      55
+    ]
+  },
+  {
+    "name": "Studio 1974",
+    "category": "Subtle Analog Aging",
+    "values": [
+      0.18,
+      0.31,
+      0.06,
+      0.1,
+      0.61,
+      -0.22,
+      1.0,
+      -0.8,
+      0,
+      80
+    ]
+  },
+  {
+    "name": "Velvet Vocal",
+    "category": "Subtle Analog Aging",
+    "values": [
+      0.22,
+      0.13,
+      0.23,
+      0.29,
+      0.84,
+      0.55,
+      1.0,
+      -0.0,
+      0,
+      105
+    ]
+  },
+  {
+    "name": "Soft Piano",
+    "category": "Subtle Analog Aging",
+    "values": [
+      0.15,
+      0.26,
+      0.06,
+      0.18,
+      0.31,
+      0.11,
+      0.65,
+      -0.4,
+      0,
+      130
+    ]
+  },
+  {
+    "name": "Warm Bass",
+    "category": "Subtle Analog Aging",
+    "values": [
+      0.2,
+      0.08,
+      0.23,
+      0.07,
+      0.54,
+      -0.33,
+      1.0,
+      -0.8,
+      0,
+      155
+    ]
+  },
+  {
+    "name": "Gentle Reel",
+    "category": "Subtle Analog Aging",
+    "values": [
+      0.25,
+      0.21,
+      0.06,
+      0.26,
+      0.77,
+      0.44,
+      1.0,
+      -0.0,
+      0,
+      180
+    ]
+  },
+  {
+    "name": "Analog Strings",
+    "category": "Subtle Analog Aging",
+    "values": [
+      0.24,
+      0.34,
+      0.23,
+      0.15,
+      0.24,
+      0.0,
+      1.0,
+      -0.4,
+      0,
+      205
+    ]
+  },
+  {
+    "name": "Golden Transients",
+    "category": "Subtle Analog Aging",
+    "values": [
+      0.17,
+      0.16,
+      0.06,
+      0.04,
+      0.47,
+      -0.44,
+      0.65,
+      -0.8,
+      0,
+      230
+    ]
+  },
+  {
+    "name": "Sunday Session",
+    "category": "Subtle Analog Aging",
+    "values": [
+      0.29,
+      0.29,
+      0.23,
+      0.23,
+      0.7,
+      0.33,
+      1.0,
+      -0.0,
+      0,
+      255
+    ]
+  },
+  {
+    "name": "Dusty Memories",
+    "category": "Lo-Fi & Nostalgia",
+    "values": [
+      0.35,
+      0.18,
+      0.2,
+      0.1,
+      0.26,
+      -0.65,
+      0.65,
+      -0.7,
+      0,
+      30
+    ]
+  },
+  {
+    "name": "Old Cassette",
+    "category": "Lo-Fi & Nostalgia",
+    "values": [
+      0.52,
+      0.31,
+      0.37,
+      0.29,
+      0.49,
+      0.12,
+      1.0,
+      -1.1,
+      0,
+      55
+    ]
+  },
+  {
+    "name": "Lost Analog",
+    "category": "Lo-Fi & Nostalgia",
+    "values": [
+      0.43,
+      0.44,
+      0.2,
+      0.18,
+      0.72,
+      -0.32,
+      1.0,
+      -1.5,
+      0,
+      80
+    ]
+  },
+  {
+    "name": "Midnight Keys",
+    "category": "Lo-Fi & Nostalgia",
+    "values": [
+      0.48,
+      0.26,
+      0.37,
+      0.37,
+      0.19,
+      0.45,
+      1.0,
+      -0.7,
+      0,
+      105
+    ]
+  },
+  {
+    "name": "Tape Lullaby",
+    "category": "Lo-Fi & Nostalgia",
+    "values": [
+      0.38,
+      0.39,
+      0.2,
+      0.26,
+      0.42,
+      0.01,
+      0.65,
+      -1.1,
+      0,
+      130
+    ]
+  },
+  {
+    "name": "Faded Strings",
+    "category": "Lo-Fi & Nostalgia",
+    "values": [
+      0.55,
+      0.21,
+      0.37,
+      0.15,
+      0.65,
+      -0.43,
+      1.0,
+      -1.5,
+      0,
+      155
+    ]
+  },
+  {
+    "name": "Analog Drizzle",
+    "category": "Lo-Fi & Nostalgia",
+    "values": [
+      0.61,
+      0.34,
+      0.2,
+      0.34,
+      0.88,
+      0.34,
+      1.0,
+      -0.7,
+      0,
+      180
+    ]
+  },
+  {
+    "name": "Bedroom 1988",
+    "category": "Lo-Fi & Nostalgia",
+    "values": [
+      0.44,
+      0.47,
+      0.37,
+      0.23,
+      0.35,
+      -0.1,
+      1.0,
+      -1.1,
+      0,
+      205
+    ]
+  },
+  {
+    "name": "Rainy Mixtape",
+    "category": "Lo-Fi & Nostalgia",
+    "values": [
+      0.58,
+      0.29,
+      0.2,
+      0.12,
+      0.58,
+      -0.54,
+      0.65,
+      -1.5,
+      0,
+      230
+    ]
+  },
+  {
+    "name": "Nostalgic Keys",
+    "category": "Lo-Fi & Nostalgia",
+    "values": [
+      0.5,
+      0.42,
+      0.37,
+      0.31,
+      0.81,
+      0.23,
+      1.0,
+      -0.7,
+      0,
+      255
+    ]
+  },
+  {
+    "name": "Eroded Horizon",
+    "category": "Cinematic & Ambient",
+    "values": [
+      0.5,
+      0.2,
+      0.25,
+      0.2,
+      0.3,
+      0,
+      1.0,
+      0,
+      0,
+      120
+    ]
+  },
+  {
+    "name": "Cinematic Archive",
+    "category": "Cinematic & Ambient",
+    "values": [
+      0.62,
+      0.46,
+      0.52,
+      0.34,
+      0.6,
+      0.02,
+      1.0,
+      -1.8,
+      0,
+      55
+    ]
+  },
+  {
+    "name": "Warped Pad",
+    "category": "Cinematic & Ambient",
+    "values": [
+      0.69,
+      0.59,
+      0.35,
+      0.23,
+      0.83,
+      -0.42,
+      1.0,
+      -2.2,
+      0,
+      80
+    ]
+  },
+  {
+    "name": "Distant Cinema",
+    "category": "Cinematic & Ambient",
+    "values": [
+      0.55,
+      0.41,
+      0.52,
+      0.42,
+      0.3,
+      0.35,
+      1.0,
+      -1.4,
+      1,
+      105
+    ]
+  },
+  {
+    "name": "Frozen Memory",
+    "category": "Cinematic & Ambient",
+    "values": [
+      0.66,
+      0.54,
+      0.35,
+      0.31,
+      0.53,
+      -0.09,
+      0.65,
+      -1.8,
+      0,
+      130
+    ]
+  },
+  {
+    "name": "Fading Orchestra",
+    "category": "Cinematic & Ambient",
+    "values": [
+      0.72,
+      0.36,
+      0.52,
+      0.2,
+      0.76,
+      -0.53,
+      1.0,
+      -2.2,
+      0,
+      155
+    ]
+  },
+  {
+    "name": "Moonlit Reel",
+    "category": "Cinematic & Ambient",
+    "values": [
+      0.48,
+      0.49,
+      0.35,
+      0.39,
+      0.23,
+      0.24,
+      1.0,
+      -1.4,
+      1,
+      180
+    ]
+  },
+  {
+    "name": "Echoes of Summer",
+    "category": "Cinematic & Ambient",
+    "values": [
+      0.6,
+      0.62,
+      0.52,
+      0.28,
+      0.46,
+      -0.2,
+      1.0,
+      -1.8,
+      0,
+      205
+    ]
+  },
+  {
+    "name": "Dream Corridor",
+    "category": "Cinematic & Ambient",
+    "values": [
+      0.78,
+      0.44,
+      0.35,
+      0.17,
+      0.69,
+      -0.64,
+      0.65,
+      -2.2,
+      0,
+      230
+    ]
+  },
+  {
+    "name": "Silent Landscape",
+    "category": "Cinematic & Ambient",
+    "values": [
+      0.57,
+      0.57,
+      0.52,
+      0.36,
+      0.16,
+      0.13,
+      1.0,
+      -1.4,
+      1,
+      255
+    ]
+  },
+  {
+    "name": "Worn Out Reel",
+    "category": "Damaged Archives",
+    "values": [
+      0.74,
+      0.5,
+      0.48,
+      0.48,
+      0.48,
+      -0.85,
+      0.65,
+      -2.1,
+      0,
+      30
+    ]
+  },
+  {
+    "name": "Broken Broadcast",
+    "category": "Damaged Archives",
+    "values": [
+      0.85,
+      0.63,
+      0.65,
+      0.67,
+      0.71,
+      -0.08,
+      1.0,
+      -2.5,
+      0,
+      55
+    ]
+  },
+  {
+    "name": "Abandoned Studio",
+    "category": "Damaged Archives",
+    "values": [
+      0.78,
+      0.76,
+      0.48,
+      0.56,
+      0.18,
+      -0.52,
+      1.0,
+      -2.9,
+      0,
+      80
+    ]
+  },
+  {
+    "name": "Magnetic Scars",
+    "category": "Damaged Archives",
+    "values": [
+      0.89,
+      0.58,
+      0.65,
+      0.75,
+      0.41,
+      0.25,
+      1.0,
+      -2.1,
+      1,
+      105
+    ]
+  },
+  {
+    "name": "Forgotten Speech",
+    "category": "Damaged Archives",
+    "values": [
+      0.8,
+      0.71,
+      0.48,
+      0.64,
+      0.64,
+      -0.19,
+      0.65,
+      -2.5,
+      0,
+      130
+    ]
+  },
+  {
+    "name": "Cracked Master",
+    "category": "Damaged Archives",
+    "values": [
+      0.93,
+      0.53,
+      0.65,
+      0.53,
+      0.87,
+      -0.63,
+      1.0,
+      -2.9,
+      0,
+      155
+    ]
+  },
+  {
+    "name": "Tape Fatigue",
+    "category": "Damaged Archives",
+    "values": [
+      0.76,
+      0.66,
+      0.48,
+      0.72,
+      0.34,
+      0.14,
+      1.0,
+      -2.1,
+      1,
+      180
+    ]
+  },
+  {
+    "name": "Weathered Piano",
+    "category": "Damaged Archives",
+    "values": [
+      0.82,
+      0.79,
+      0.65,
+      0.61,
+      0.57,
+      -0.3,
+      1.0,
+      -2.5,
+      0,
+      205
+    ]
+  },
+  {
+    "name": "Archive 1968",
+    "category": "Damaged Archives",
+    "values": [
+      0.88,
+      0.61,
+      0.48,
+      0.5,
+      0.8,
+      -0.74,
+      0.65,
+      -2.9,
+      0,
+      230
+    ]
+  },
+  {
+    "name": "Last Recording",
+    "category": "Damaged Archives",
+    "values": [
+      0.91,
+      0.74,
+      0.65,
+      0.69,
+      0.27,
+      0.03,
+      1.0,
+      -2.1,
+      1,
+      255
+    ]
+  },
+  {
+    "name": "Decayed Signal",
+    "category": "Experimental & Extreme",
+    "values": [
+      0.94,
+      0.68,
+      0.65,
+      0.65,
+      0.59,
+      -0.95,
+      0.65,
+      -2.8,
+      0,
+      30
+    ]
+  },
+  {
+    "name": "Time Collapse",
+    "category": "Experimental & Extreme",
+    "values": [
+      1.0,
+      0.81,
+      0.82,
+      0.84,
+      0.82,
+      -0.18,
+      1.0,
+      -3.2,
+      0,
+      55
+    ]
+  },
+  {
+    "name": "Unstable Orbit",
+    "category": "Experimental & Extreme",
+    "values": [
+      0.92,
+      0.94,
+      0.65,
+      0.73,
+      0.29,
+      -0.62,
+      1.0,
+      -3.6,
+      0,
+      80
+    ]
+  },
+  {
+    "name": "Dust Storm",
+    "category": "Experimental & Extreme",
+    "values": [
+      0.98,
+      0.76,
+      0.82,
+      0.92,
+      0.52,
+      0.15,
+      1.0,
+      -2.8,
+      1,
+      105
+    ]
+  },
+  {
+    "name": "Magnetic Ruins",
+    "category": "Experimental & Extreme",
+    "values": [
+      0.96,
+      0.89,
+      0.65,
+      0.81,
+      0.75,
+      -0.29,
+      0.65,
+      -3.2,
+      0,
+      130
+    ]
+  },
+  {
+    "name": "Pitch Fracture",
+    "category": "Experimental & Extreme",
+    "values": [
+      0.99,
+      0.71,
+      0.82,
+      0.7,
+      0.22,
+      -0.73,
+      1.0,
+      -3.6,
+      0,
+      155
+    ]
+  },
+  {
+    "name": "Disintegrating Loop",
+    "category": "Experimental & Extreme",
+    "values": [
+      0.95,
+      0.84,
+      0.65,
+      0.89,
+      0.45,
+      0.04,
+      1.0,
+      -2.8,
+      1,
+      180
+    ]
+  },
+  {
+    "name": "Ghost Transmission",
+    "category": "Experimental & Extreme",
+    "values": [
+      0.97,
+      0.97,
+      0.82,
+      0.78,
+      0.68,
+      -0.4,
+      1.0,
+      -3.2,
+      0,
+      205
+    ]
+  },
+  {
+    "name": "End of Tape",
+    "category": "Experimental & Extreme",
+    "values": [
+      1.0,
+      0.79,
+      0.65,
+      0.67,
+      0.15,
+      -0.84,
+      0.65,
+      -3.6,
+      0,
+      230
+    ]
+  },
+  {
+    "name": "Total Erosion",
+    "category": "Experimental & Extreme",
+    "values": [
+      1.0,
+      0.92,
+      0.82,
+      0.86,
+      0.38,
+      -0.07,
+      1.0,
+      -2.8,
+      1,
+      255
+    ]
+  }
+]
