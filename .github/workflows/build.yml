@@ -70,12 +70,12 @@ jobs:
           test -n "$au"
           au_bin=$(find "$au/Contents/MacOS" -maxdepth 1 -type f | head -1)
           test -n "$au_bin"
-          lipo -verify_arch arm64 x86_64 "$au_bin"
+          lipo "$au_bin" -verify_arch arm64 x86_64
           lipo -info "$au_bin"
           if [ -n "$vst" ]; then
             vst_bin=$(find "$vst/Contents/MacOS" -maxdepth 1 -type f | head -1)
             test -n "$vst_bin"
-            lipo -verify_arch arm64 x86_64 "$vst_bin"
+            lipo "$vst_bin" -verify_arch arm64 x86_64
             lipo -info "$vst_bin"
           fi
           echo "AU_BUNDLE=$au" >> "$GITHUB_ENV"
