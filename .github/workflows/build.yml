@@ -63,14 +63,18 @@ jobs:
       - name: Verify universal binaries
         run: |
           set -euo pipefail
-          au=$(find build/TimeDust_artefacts -maxdepth 4 -name '*.component' -type d | head -1)
-          vst=$(find build/TimeDust_artefacts -maxdepth 4 -name '*.vst3' -type d | head -1)
+          au=$(find build/TimeDust_artefacts -name '*.component' -type d | head -1)
+          vst=$(find build/TimeDust_artefacts -name '*.vst3' -type d | head -1)
+          echo "AU bundle : ${au:-<none>}"
+          echo "VST3 bundle: ${vst:-<none>}"
           test -n "$au"
-          au_bin="$au/Contents/MacOS/$(basename "$au" .component)"
+          au_bin=$(find "$au/Contents/MacOS" -maxdepth 1 -type f | head -1)
+          test -n "$au_bin"
           lipo -verify_arch arm64 x86_64 "$au_bin"
           lipo -info "$au_bin"
           if [ -n "$vst" ]; then
-            vst_bin="$vst/Contents/MacOS/$(basename "$vst" .vst3)"
+            vst_bin=$(find "$vst/Contents/MacOS" -maxdepth 1 -type f | head -1)
+            test -n "$vst_bin"
             lipo -verify_arch arm64 x86_64 "$vst_bin"
             lipo -info "$vst_bin"
           fi
@@ -102,3 +106,36 @@ jobs:
           name: TIME-DUST-1.0.0-macOS-Universal-AU
           path: TIME-DUST-1.0.0-macOS-Universal-AU.zip
           if-no-files-found: warn
+
+  publish:
+    name: Publish plug-ins into Release/
+    needs: [windows, macos]
+    if: github.event_name == 'push' && !cancelled()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Commit built binaries to the branch
+        run: |
+          set -euo pipefail
+          git config user.name "TIME DUST build bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          mkdir -p Release
+          find artifacts -name '*.zip' -type f -exec cp -f {} Release/ \;
+          ls -lh Release
+          git add -f Release
+          if git diff --cached --quiet; then
+            echo "No new binaries"
+            exit 0
+          fi
+          git commit -m "Build $(date -u +%Y-%m-%d) Windows VST3 + macOS AU [skip ci]"
+          git push origin "HEAD:${{ github.ref_name }}"
