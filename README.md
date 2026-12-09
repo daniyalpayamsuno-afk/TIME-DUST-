@@ -1,6 +1,6 @@
 # TIME DUST — D.A PRODUCTION
 
-Native JUCE 8.0.6 plug-in, version 1.0.0. Windows x64 VST3 and macOS universal
+Native JUCE 8.0.15 plug-in, version 1.0.0. Windows x64 VST3 and macOS universal
 (arm64 + x86_64) Audio Unit / VST3.
 
 ## What is in the repository
@@ -36,7 +36,7 @@ cmake -S . -B build -G "Visual Studio 17 2022" -A x64
 cmake --build build --config Release --parallel
 ```
 
-JUCE 8.0.6 is fetched automatically by CMake; only a C++17 compiler and CMake
+JUCE 8.0.15 is fetched automatically by CMake; only a C++17 compiler and CMake
 3.22+ are required. Build outputs land in `build/TimeDust_artefacts/Release/`.
 
 Neither the manual tests nor GitHub Actions require a DAW; the DSP suite is a
@@ -114,7 +114,7 @@ Build/CI:
 `Tests/check.cpp` runs 9 checks per sample rate at 44.1, 48, 88.2, 96 and
 192 kHz: delayed identity, zero-mix bypass, finite/bounded extreme settings,
 NaN/Inf recovery, reset silence, determinism, DC offset, channel isolation and
-audible dropouts. The JUCE sources were also compiled against JUCE 8.0.6
+audible dropouts. The JUCE sources were also compiled against JUCE 8.0.15
 headers locally (syntax and code generation), and CI compiles, builds, tests,
 validates the AU and packages the binaries.
 

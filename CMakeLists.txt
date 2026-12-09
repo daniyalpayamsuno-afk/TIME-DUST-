@@ -1,6 +1,12 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(TimeDust VERSION 1.0.0 LANGUAGES CXX)
+# C is required by JUCE (SheenBidi); omitting it makes CMake 4 fail at
+# generate time with "Missing variable is: CMAKE_C_COMPILE_OBJECT".
+project(TimeDust VERSION 1.0.0 LANGUAGES C CXX)
+
+if(APPLE)
+    enable_language(OBJCXX)
+endif()
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -13,7 +19,7 @@ endif()
 include(FetchContent)
 FetchContent_Declare(JUCE
     GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
-    GIT_TAG 8.0.6
+    GIT_TAG 8.0.15
     GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(JUCE)
 

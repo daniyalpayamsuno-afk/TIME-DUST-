@@ -755,11 +755,15 @@ private:
             menu.addSubMenu (factory[category * presetsPerCategory].category, subMenu);
         }
 
+        // MSVC cannot parse Component::SafePointer<T> (this) inside a lambda
+        // init-capture, so build the pointer first and capture it by value.
+        const Component::SafePointer<TimeDustEditor> safeEditor (this);
+
         menu.showMenuAsync (PopupMenu::Options().withTargetComponent (&browserButton),
-                            [safe = Component::SafePointer<TimeDustEditor> (this)] (int result)
+                            [safeEditor] (int result)
                             {
-                                if (safe != nullptr && result > 0)
-                                    safe->processor.setCurrentProgram (result - 1);
+                                if (safeEditor != nullptr && result > 0)
+                                    safeEditor->processor.setCurrentProgram (result - 1);
                             });
     }
 
@@ -772,22 +776,24 @@ private:
         menu.addItem (3, "Undo", processor.getUndoManager().canUndo());
         menu.addItem (4, "Redo", processor.getUndoManager().canRedo());
 
+        const Component::SafePointer<TimeDustEditor> safeEditor (this);
+
         menu.showMenuAsync (PopupMenu::Options().withTargetComponent (&menuButton),
-                            [safe = Component::SafePointer<TimeDustEditor> (this)] (int result)
+                            [safeEditor] (int result)
                             {
-                                if (safe == nullptr)
+                                if (safeEditor == nullptr)
                                     return;
 
                                 switch (result)
                                 {
-                                    case 1:  safe->processor.setCurrentProgram (0); break;
-                                    case 2:  safe->captureBank (0);
-                                             safe->captureBank (1);
-                                             safe->activeBank = 0;
-                                             safe->abButton.setButtonText ("A");
+                                    case 1:  safeEditor->processor.setCurrentProgram (0); break;
+                                    case 2:  safeEditor->captureBank (0);
+                                             safeEditor->captureBank (1);
+                                             safeEditor->activeBank = 0;
+                                             safeEditor->abButton.setButtonText ("A");
                                              break;
-                                    case 3:  safe->processor.getUndoManager().undo(); break;
-                                    case 4:  safe->processor.getUndoManager().redo(); break;
+                                    case 3:  safeEditor->processor.getUndoManager().undo(); break;
+                                    case 4:  safeEditor->processor.getUndoManager().redo(); break;
                                     default: break;
                                 }
                             });
